@@ -97,6 +97,36 @@
       transform: scale(0.95);
     }
 
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.88);
+      color: #b5245e;
+      border: 1.5px solid #ff9ac2;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.95);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-row .btn-pink,
+    .action-row .btn-soft {
+      margin-top: 0;
+    }
+
     .lock-card {
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(12px);
@@ -329,6 +359,110 @@
     @keyframes blink {
       0%, 50% { opacity: 1; }
       51%, 100% { opacity: 0; }
+    }
+
+    /* صفحة سماء الأمنيات */
+    .wishes-sky-card {
+      width: 100%;
+      padding: 26px 18px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 20%, #24325c 0%, #10162b 72%, #090d1a 100%);
+      color: #fff6dc;
+      box-shadow: 0 18px 40px rgba(10, 14, 30, 0.35);
+      border: 1.5px solid rgba(255, 224, 140, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .wishes-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffe6a3;
+    }
+
+    .wishes-subtitle {
+      font-size: 13px;
+      color: rgba(255, 246, 220, 0.8);
+      margin-top: 4px;
+    }
+
+    .stars-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .wish-star-btn {
+      background: transparent;
+      border: 0;
+      color: #ffd97d;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .wish-star-btn:nth-child(2) {
+      transform: translateY(-14px);
+    }
+
+    .wish-star-btn:hover,
+    .wish-star-btn[aria-pressed="true"] {
+      transform: scale(1.08);
+    }
+
+    .wish-star-btn:nth-child(2):hover,
+    .wish-star-btn:nth-child(2)[aria-pressed="true"] {
+      transform: translateY(-14px) scale(1.08);
+    }
+
+    .wish-star-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffe9ad;
+    }
+
+    .wish-star-icon {
+      font-size: 46px;
+      line-height: 1;
+      filter: drop-shadow(0 0 14px rgba(255, 214, 102, 0.75));
+    }
+
+    .wish-popup {
+      width: 100%;
+      padding: 16px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 224, 140, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-popup.show {
+      display: flex;
+      animation: popIn 0.25s ease;
+    }
+
+    .wish-popup-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffd97d;
+    }
+
+    .wish-popup-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.8;
+      color: #ffffff;
     }
 
     #page-finale {
@@ -581,11 +715,49 @@
       <div class="letter-paper">
         <span class="typed-text" id="typedText"></span><span class="cursor"></span>
       </div>
-      <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
+      <div class="action-row">
+        <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-wishes');">⭐ سماء الأمنيات</button>
+        <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-wishes">
+      <div class="wishes-sky-card">
+        <div>
+          <div class="wishes-title">سماء الأمنيات ⭐</div>
+          <div class="wishes-subtitle">دوسي على أي نجمة واقرأي أمنيتي ليكي</div>
+        </div>
+
+        <div class="stars-row" role="group" aria-label="أمنياتي الثلاث">
+          <button type="button" class="wish-star-btn" data-wish="0" aria-pressed="false">
+            <span class="wish-star-label">أمنيتي ١</span>
+            <span class="wish-star-icon">★</span>
+          </button>
+          <button type="button" class="wish-star-btn" data-wish="1" aria-pressed="false">
+            <span class="wish-star-label">أمنيتي ٢</span>
+            <span class="wish-star-icon">★</span>
+          </button>
+          <button type="button" class="wish-star-btn" data-wish="2" aria-pressed="false">
+            <span class="wish-star-label">أمنيتي ٣</span>
+            <span class="wish-star-icon">★</span>
+          </button>
+        </div>
+
+        <div class="wish-popup" id="wishPopup">
+          <div class="wish-popup-tag" id="wishPopupTag"></div>
+          <div class="wish-popup-text" id="wishPopupText"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-message');">الرجوع للرسالة</button>
+        <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
+      </div>
     </section>
 
     <section class="page" id="page-finale">
       <div class="finale-title">Happy New Year Aisell 💗</div>
+      <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-wishes');">⭐ سماء الأمنيات</button>
     </section>
 
   </div>
@@ -780,6 +952,31 @@
       playSfx('pop');
       document.getElementById('photoModal').classList.remove('show');
     }
+
+    const myWishes = [
+      { title: 'أمنيتي الأولى', text: 'نفضل دايما سوا ومع بعض في كل لحظه ف حياتنا يا اجمل سوسو 💗😍' },
+      { title: 'أمنيتي الثانية', text: 'تحققي كل النفسك فيه واشوفك احسن واحده فالدنيا يارب ونفضل مع بعض طول العمر يحياتي 💕😘' },
+      { title: 'أمنيتي الثالثة', text: 'نكون مع بعض في كل سنه بتعدي علينا وافضل طول عمري اعملك النفسك فيه 💗😘' }
+    ];
+
+    const wishBtns = document.querySelectorAll('.wish-star-btn');
+    const wishPopup = document.getElementById('wishPopup');
+    const wishPopupTag = document.getElementById('wishPopupTag');
+    const wishPopupText = document.getElementById('wishPopupText');
+
+    wishBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.wish);
+        const wish = myWishes[idx];
+        if (!wish) return;
+
+        playSfx('pop');
+        wishBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        wishPopupTag.textContent = wish.title;
+        wishPopupText.textContent = wish.text;
+        wishPopup.classList.add('show');
+      });
+    });
 
     const messageContent = "بحبك ينور عيني ❤😘 با اجمل ايسل فالدنيا دي كلها سنه جديده بتبدا و انتي اجمل واحسن شحص عرفته انا مبسوط اننا سوا و مع بعض في تفاصيل كتير حلوه و نعيشي ونعمل ذكريات بينا  احلى من كل الفات يمكن مش عارفين السنه دي مخبيالنا ايه بس كل الاعرفه اني عايز اعيش السنه دي معاكي و نفضل مع بعض واكون سبب دايما ف ضحكتك و فرحتك حتى لو ب شىء بسيط ❤ كل سنه وانتي احلى حاجه حصلتلي و اقرب شخص ليا و ل قلبي و هفضل احبك طول العمر يارب تكون سنه حلوه ليكي وتحققي كل النفسك فيه ونكون فيها سوا واقرب لبعض كل لحظه عن القبلها بحبكككك اوييي ويارب كل السنين االجايه نبدائها دايما واحنا مع بعض ينور عيني ❤ ";
     let typingStarted = false;
