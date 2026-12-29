@@ -97,36 +97,6 @@
       transform: scale(0.95);
     }
 
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.88);
-      color: #b5245e;
-      border: 1.5px solid #ff9ac2;
-      padding: 10px 24px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn-soft:active {
-      transform: scale(0.95);
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .action-row .btn-pink,
-    .action-row .btn-soft {
-      margin-top: 0;
-    }
-
     .lock-card {
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(12px);
@@ -715,10 +685,7 @@
       <div class="letter-paper">
         <span class="typed-text" id="typedText"></span><span class="cursor"></span>
       </div>
-      <div class="action-row">
-        <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-wishes');">⭐ سماء الأمنيات</button>
-        <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
-      </div>
+      <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-wishes');">⭐ سماء الأمنيات</button>
     </section>
 
     <section class="page" id="page-wishes">
@@ -749,15 +716,11 @@
         </div>
       </div>
 
-      <div class="action-row">
-        <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-message');">الرجوع للرسالة</button>
-        <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
-      </div>
+      <button class="btn-pink" onclick="playSfx('nav'); goToPage('page-finale'); startFinale();">Happy New Year 💗</button>
     </section>
 
     <section class="page" id="page-finale">
       <div class="finale-title">Happy New Year Aisell 💗</div>
-      <button class="btn-soft" onclick="playSfx('nav'); goToPage('page-wishes');">⭐ سماء الأمنيات</button>
     </section>
 
   </div>
